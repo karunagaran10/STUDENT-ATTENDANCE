@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Homework Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-tab {
+            padding: 10px 20px;
+            border: 2px solid #ddd;
+            background: white;
+            color: #666;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .nav-tab:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .nav-tab.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .content-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .class-list {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            height: fit-content;
+        }
+
+        .class-list h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .class-item {
+            padding: 12px 15px;
+            margin: 8px 0;
+            background: #f5f7ff;
+            border-left: 4px solid #667eea;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .class-item:hover {
+            background: #667eea;
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .class-item.active {
+            background: #667eea;
+            color: white;
+            border-left-color: #764ba2;
+        }
+
+        .class-item strong {
+            display: block;
+            font-size: 1.1em;
+        }
+
+        .class-item small {
+            display: block;
+            font-size: 0.85em;
+            opacity: 0.8;
+            margin-top: 3px;
+        }
+
+        .main-panel {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+        }
+
+        .panel-header {
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 15px;
+        }
+
+        .panel-header h2 {
+            color: #667eea;
+            font-size: 1.8em;
+        }
+
+        .panel-header small {
+            color: #999;
+            display: block;
+            margin-top: 5px;
+        }
+
+        /* Assign Homework Tab */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        /* Homework List */
+        .homework-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .homework-card {
+            background: linear-gradient(135deg, #f5f7ff 0%, #f0f0ff 100%);
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .homework-card:hover {
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .homework-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+        }
+
+        .homework-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-assigned {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-submitted {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-overdue {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .homework-description {
+            color: #555;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .homework-meta {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 12px;
+            padding: 12px 0;
+            border-top: 1px solid #ddd;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .meta-item {
+            font-size: 0.9em;
+        }
+
+        .meta-label {
+            color: #999;
+            font-weight: 600;
+            display: block;
+            font-size: 0.8em;
+            margin-bottom: 3px;
+        }
+
+        .meta-value {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .homework-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            font-size: 0.9em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-danger {
+            background: #f44336;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #d32f2f;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(244, 67, 54, 0.4);
+        }
+
+        .btn-success {
+            background: #4caf50;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-secondary {
+            background: #9e9e9e;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #757575;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(158, 158, 158, 0.4);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-box h3 {
+            font-size: 0.85em;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .stat-box .number {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 50px 20px;
+            color: #999;
+        }
+
+        .no-data h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: #666;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            color: #999;
+        }
+
+        .empty-state h3 {
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 15px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .back-link:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 1024px) {
+            .content-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .homework-meta {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .scrollbar {
+            scrollbar-color: #667eea #f1f1f1;
+            scrollbar-width: thin;
+        }
+
+        .scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .scrollbar::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 10px;
+        }
+
+        .scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #764ba2;
+        }
+
+        .subject-select {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .subject-option {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .subject-option:hover {
+            border-color: #667eea;
+            background: #f5f7ff;
+        }
+
+        .subject-option.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 Class Homework Portal</h1>
+            <p>Assign and Track Homework for All Classes</p>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="switchTab('view')">📚 View Homework</button>
+            <button class="nav-tab" onclick="switchTab('assign')">➕ Assign Homework</button>
+            <button class="nav-tab" onclick="switchTab('submissions')">📤 View Submissions</button>
+        </div>
+
+        <div class="content-wrapper">
+            <!-- Class List Sidebar -->
+            <div class="class-list scrollbar">
+                <h2>Classes</h2>
+                <div id="classList"></div>
+            </div>
+
+            <!-- Main Panel -->
+            <div class="main-panel scrollbar">
+                <!-- View Homework Tab -->
+                <div id="viewTab">
+                    <div class="panel-header">
+                        <h2 id="classTitle">Select a Class</h2>
+                        <small id="classInfo"></small>
+                    </div>
+
+                    <div class="stats" id="stats" style="display: none;">
+                        <div class="stat-box">
+                            <h3>Total Homework</h3>
+                            <div class="number" id="totalHomework">0</div>
+                        </div>
+                        <div class="stat-box">
+                            <h3>Assigned</h3>
+                            <div class="number" id="assignedCount">0</div>
+                        </div>
+                        <div class="stat-box">
+                            <h3>Pending</h3>
+                            <div class="number" id="pendingCount">0</div>
+                        </div>
+                        <div class="stat-box">
+                            <h3>Submitted</h3>
+                            <div class="number" id="submittedCount">0</div>
+                        </div>
+                    </div>
+
+                    <div id="alertMessage"></div>
+
+                    <div class="homework-list" id="homeworkList"></div>
+
+                    <div class="empty-state" id="emptyHomework" style="display: none;">
+                        <h3>📚 No Homework Assigned</h3>
+                        <p>No homework assignments for this class yet. Start by assigning new homework!</p>
+                    </div>
+                </div>
+
+                <!-- Assign Homework Tab -->
+                <div id="assignTab" style="display: none;">
+                    <div class="panel-header">
+                        <h2>Assign New Homework</h2>
+                        <small id="assignClassInfo"></small>
+                    </div>
+
+                    <div id="assignAlertMessage"></div>
+
+                    <form onsubmit="submitHomework(event)">
+                        <div class="form-group">
+                            <label>Select Subject</label>
+                            <div class="subject-select" id="subjectSelect"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Homework Title *</label>
+                            <input type="text" id="homeworkTitle" placeholder="e.g., Chapter 5 - Exercise Problems" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Description *</label>
+                            <textarea id="homeworkDescription" placeholder="Enter homework details, instructions, or any additional notes..." required></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Due Date *</label>
+                                <input type="date" id="dueDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Priority</label>
+                                <select id="priority">
+                                    <option value="Normal">Normal</option>
+                                    <option value="High">High</option>
+                                    <option value="Urgent">Urgent</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Max Marks</label>
+                            <input type="number" id="maxMarks" placeholder="e.g., 50" min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Attachments (Instructions/Links)</label>
+                            <textarea id="attachments" placeholder="Add resource links, file names, or any attachments..."></textarea>
+                        </div>
+
+                        <div style="display: flex; gap: 10px;">
+                            <button type="submit" class="btn btn-primary" style="flex: 1;">📝 Assign Homework</button>
+                            <button type="reset" class="btn btn-secondary" style="flex: 1;">Clear</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Submissions Tab -->
+                <div id="submissionsTab" style="display: none;">
+                    <div class="panel-header">
+                        <h2>Student Submissions</h2>
+                        <small id="submissionsClassInfo"></small>
+                    </div>
+
+                    <div class="homework-list" id="submissionsList"></div>
+
+                    <div class="empty-state" id="emptySubmissions" style="display: none;">
+                        <h3>📤 No Submissions Yet</h3>
+                        <p>Students haven't submitted any homework yet.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentClass = null;
+        let homeworkData = {};
+        let submissionsData = {};
+
+        const subjects = ['Mathematics', 'English', 'Science', 'Social Studies', 'Computer Science'];
+
+        // Initialize classes
+        function initializeClasses() {
+            const classList = document.getElementById('classList');
+            classList.innerHTML = '';
+
+            for (let i = 1; i <= 10; i++) {
+                const classDiv = document.createElement('div');
+                classDiv.className = 'class-item';
+                const section = generateClassSection(i);
+                classDiv.innerHTML = `
+                    <strong>Class ${i}</strong>
+                    <small>${section} - 50 Students</small>
+                `;
+                classDiv.onclick = () => selectClass(i, classDiv);
+                classList.appendChild(classDiv);
+
+                // Initialize homework storage
+                homeworkData[i] = [];
+                submissionsData[i] = [];
+            }
+
+            // Load saved data
+            const savedHomework = localStorage.getItem('homeworkData');
+            if (savedHomework) {
+                homeworkData = JSON.parse(savedHomework);
+            }
+        }
+
+        function generateClassSection(classNum) {
+            const sections = ['A', 'B', 'C', 'D', 'E'];
+            return 'Section ' + sections[classNum % sections.length];
+        }
+
+        function selectClass(classNum, element) {
+            document.querySelectorAll('.class-item').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+
+            currentClass = classNum;
+            const section = generateClassSection(classNum);
+            const classInfo = `Class ${classNum} | ${section} | 50 Students`;
+
+            document.getElementById('classTitle').textContent = `Class ${classNum} Homework`;
+            document.getElementById('classInfo').textContent = classInfo;
+            document.getElementById('assignClassInfo').textContent = classInfo;
+            document.getElementById('submissionsClassInfo').textContent = classInfo;
+
+            loadHomework();
+            loadSubmissions();
+        }
+
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.getElementById('viewTab').style.display = 'none';
+            document.getElementById('assignTab').style.display = 'none';
+            document.getElementById('submissionsTab').style.display = 'none';
+
+            // Remove active class from all tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+
+            // Show selected tab
+            if (tabName === 'view') {
+                document.getElementById('viewTab').style.display = 'block';
+                document.querySelectorAll('.nav-tab')[0].classList.add('active');
+                if (currentClass) loadHomework();
+            } else if (tabName === 'assign') {
+                document.getElementById('assignTab').style.display = 'block';
+                document.querySelectorAll('.nav-tab')[1].classList.add('active');
+                if (!currentClass) {
+                    showAlert('Please select a class first!', 'info', 'assignAlertMessage');
+                }
+            } else if (tabName === 'submissions') {
+                document.getElementById('submissionsTab').style.display = 'block';
+                document.querySelectorAll('.nav-tab')[2].classList.add('active');
+                if (currentClass) loadSubmissions();
+            }
+        }
+
+        function loadHomework() {
+            const homeworkList = document.getElementById('homeworkList');
+            const emptyHomework = document.getElementById('emptyHomework');
+            const stats = document.getElementById('stats');
+            homeworkList.innerHTML = '';
+
+            if (!currentClass || homeworkData[currentClass].length === 0) {
+                emptyHomework.style.display = 'block';
+                stats.style.display = 'none';
+                return;
+            }
+
+            emptyHomework.style.display = 'none';
+            stats.style.display = 'grid';
+
+            const homework = homeworkData[currentClass];
+            let assignedCount = 0;
+            let pendingCount = 0;
+            let submittedCount = 0;
+
+            homework.forEach((hw, index) => {
+                assignedCount++;
+                if (new Date(hw.dueDate) < new Date()) {
+                    pendingCount++;
+                } else {
+                    submittedCount++;
+                }
+
+                const dueDate = new Date(hw.dueDate);
+                const today = new Date();
+                const isOverdue = dueDate < today;
+                const daysLeft = Math.ceil((dueDate - today) / (1000 * 60 * 60 * 24));
+
+                const card = document.createElement('div');
+                card.className = 'homework-card';
+                card.innerHTML = `
+                    <div class="homework-header">
+                        <div class="homework-title">${hw.title}</div>
+                        <span class="status-badge ${isOverdue ? 'status-overdue' : 'status-assigned'}">
+                            ${isOverdue ? '⏰ Overdue' : '📅 Assigned'}
+                        </span>
+                    </div>
+                    <div class="homework-description">${hw.description}</div>
+                    <div class="homework-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">📚 Subject</span>
+                            <span class="meta-value">${hw.subject}</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">📅 Due Date</span>
+                            <span class="meta-value">${hw.dueDate} ${isOverdue ? '(Overdue)' : `(${daysLeft} days left)`}</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">⭐ Priority</span>
+                            <span class="meta-value">${hw.priority}</span>
+                        </div>
+                    </div>
+                    ${hw.maxMarks ? `<div style="padding: 10px; background: rgba(102, 126, 234, 0.1); border-radius: 5px; margin-bottom: 10px; font-size: 0.9em;"><strong>Max Marks:</strong> ${hw.maxMarks}</div>` : ''}
+                    ${hw.attachments ? `<div style="padding: 10px; background: rgba(76, 175, 80, 0.1); border-radius: 5px; margin-bottom: 10px; font-size: 0.9em;"><strong>Resources:</strong> ${hw.attachments}</div>` : ''}
+                    <div class="homework-actions">
+                        <button class="btn btn-primary" onclick="editHomework(${index})">✏️ Edit</button>
+                        <button class="btn btn-danger" onclick="deleteHomework(${index})">🗑️ Delete</button>
+                    </div>
+                `;
+                homeworkList.appendChild(card);
+            });
+
+            document.getElementById('totalHomework').textContent = homework.length;
+            document.getElementById('assignedCount').textContent = assignedCount;
+            document.getElementById('pendingCount').textContent = pendingCount;
+            document.getElementById('submittedCount').textContent = submittedCount;
+        }
+
+        function loadSubmissions() {
+            const submissionsList = document.getElementById('submissionsList');
+            const emptySubmissions = document.getElementById('emptySubmissions');
+            submissionsList.innerHTML = '';
+
+            if (!currentClass || homeworkData[currentClass].length === 0) {
+                emptySubmissions.style.display = 'block';
+                return;
+            }
+
+            emptySubmissions.style.display = 'none';
+
+            const homework = homeworkData[currentClass];
+            homework.forEach((hw, hwIndex) => {
+                const submittedCount = Math.floor(Math.random() * 51); // Random submissions 0-50
+                const card = document.createElement('div');
+                card.className = 'homework-card';
+                card.innerHTML = `
+                    <div class="homework-header">
+                        <div class="homework-title">${hw.title}</div>
+                        <span class="status-badge status-submitted">📤 ${submittedCount}/50 Submitted</span>
+                    </div>
+                    <div class="homework-description">${hw.description}</div>
+                    <div class="homework-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">📚 Subject</span>
+                            <span class="meta-value">${hw.subject}</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">📅 Due Date</span>
+                            <span class="meta-value">${hw.dueDate}</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">📈 Submission Rate</span>
+                            <span class="meta-value">${Math.round((submittedCount/50)*100)}%</span>
+                        </div>
+                    </div>
+                    <div style="margin-top: 15px; padding: 15px; background: #f9f9f9; border-radius: 5px;">
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 1.5em; font-weight: bold; color: #4caf50;">${submittedCount}</div>
+                                <small style="color: #999;">Submitted</small>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 1.5em; font-weight: bold; color: #f44336;">${50 - submittedCount}</div>
+                                <small style="color: #999;">Pending</small>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 1.5em; font-weight: bold; color: #667eea;">${Math.floor(Math.random() * submittedCount + 1)}</div>
+                                <small style="color: #999;">Graded</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="homework-actions">
+                        <button class="btn btn-primary" onclick="viewSubmissions(${hwIndex})" style="flex: 1;">👥 View All Submissions</button>
+                    </div>
+                `;
+                submissionsList.appendChild(card);
+            });
+        }
+
+        function initSubjectSelect() {
+            const subjectSelect = document.getElementById('subjectSelect');
+            subjectSelect.innerHTML = '';
+            subjects.forEach(subject => {
+                const div = document.createElement('div');
+                div.className = 'subject-option';
+                div.textContent = subject;
+                div.onclick = () => {
+                    document.querySelectorAll('.subject-option').forEach(s => s.classList.remove('selected'));
+                    div.classList.add('selected');
+                    document.getElementById('homeworkTitle').focus();
+                };
+                subjectSelect.appendChild(div);
+            });
+        }
+
+        function submitHomework(event) {
+            event.preventDefault();
+
+            if (!currentClass) {
+                showAlert('Please select a class first!', 'info', 'assignAlertMessage');
+                return;
+            }
+
+            const selectedSubject = document.querySelector('.subject-option.selected');
+            if (!selectedSubject) {
+                showAlert('Please select a subject!', 'info', 'assignAlertMessage');
+                return;
+            }
+
+            const homework = {
+                id: Date.now(),
+                subject: selectedSubject.textContent,
+                title: document.getElementById('homeworkTitle').value,
+                description: document.getElementById('homeworkDescription').value,
+                dueDate: document.getElementById('dueDate').value,
+                priority: document.getElementById('priority').value,
+                maxMarks: document.getElementById('maxMarks').value,
+                attachments: document.getElementById('attachments').value,
+                assignedDate: new Date().toISOString().split('T')[0]
+            };
+
+            if (!homeworkData[currentClass]) {
+                homeworkData[currentClass] = [];
+            }
+
+            homeworkData[currentClass].push(homework);
+            localStorage.setItem('homeworkData', JSON.stringify(homeworkData));
+
+            // Reset form
+            event.target.reset();
+            document.querySelectorAll('.subject-option').forEach(s => s.classList.remove('selected'));
+
+            showAlert('✓ Homework assigned successfully to Class ' + currentClass + '!', 'success', 'assignAlertMessage');
+
+            // Reload homework list
+            loadHomework();
+        }
+
+        function deleteHomework(index) {
+            if (confirm('Are you sure you want to delete this homework?')) {
+                homeworkData[currentClass].splice(index, 1);
+                localStorage.setItem('homeworkData', JSON.stringify(homeworkData));
+                loadHomework();
+                showAlert('✓ Homework deleted successfully!', 'success', 'alertMessage');
+            }
+        }
+
+        function editHomework(index) {
+            const hw = homeworkData[currentClass][index];
+            document.getElementById('homeworkTitle').value = hw.title;
+            document.getElementById('homeworkDescription').value = hw.description;
+            document.getElementById('dueDate').value = hw.dueDate;
+            document.getElementById('priority').value = hw.priority;
+            document.getElementById('maxMarks').value = hw.maxMarks || '';
+            document.getElementById('attachments').value = hw.attachments || '';
+
+            // Select subject
+            document.querySelectorAll('.subject-option').forEach(s => {
+                s.classList.remove('selected');
+                if (s.textContent === hw.subject) {
+                    s.classList.add('selected');
+                }
+            });
+
+            // Delete old homework and switch to assign tab
+            deleteHomework(index);
+            switchTab('assign');
+        }
+
+        function viewSubmissions(index) {
+            alert('View detailed submissions for: ' + homeworkData[currentClass][index].title);
+        }
+
+        function showAlert(message, type, elementId = 'alertMessage') {
+            const alertDiv = document.getElementById(elementId);
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.textContent = message;
+            alertDiv.style.display = 'block';
+
+            setTimeout(() => {
+                alertDiv.style.display = 'none';
+            }, 4000);
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeClasses();
+            initSubjectSelect();
+
+            // Set tomorrow as default due date
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('dueDate').value = tomorrow.toISOString().split('T')[0];
+        });
+    </script>
+</body>
+</html>

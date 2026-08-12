@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educational Attendance System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 8px;
+            font-weight: 800;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+
+        .nav-bar {
+            display: flex;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .nav-button {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid #ddd;
+            background: white;
+            color: #666;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .nav-button:hover {
+            border-color: #667eea;
+            color: #667eea;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .nav-button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .content-wrapper {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .class-list {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            height: fit-content;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .class-list h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 12px;
+            font-weight: 800;
+        }
+
+        .class-item {
+            padding: 15px;
+            margin: 10px 0;
+            background: linear-gradient(135deg, #f5f7ff 0%, #f0f0ff 100%);
+            border-left: 4px solid #667eea;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .class-item:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateX(8px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .class-item.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-left-color: #fff;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .class-item strong {
+            display: block;
+            font-size: 1.1em;
+            font-weight: 700;
+        }
+
+        .class-item small {
+            display: block;
+            font-size: 0.8em;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        .attendance-panel {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 20px;
+        }
+
+        .panel-header h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            font-weight: 800;
+        }
+
+        .date-input {
+            padding: 10px 15px;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            background: white;
+            color: #333;
+        }
+
+        .date-input:hover {
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .stat-box h3 {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .stat-box .number {
+            font-size: 2.5em;
+            font-weight: 800;
+        }
+
+        .search-box {
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.02);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .students-container {
+            max-height: 480px;
+            overflow-y: auto;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            background: #fafafa;
+        }
+
+        .student-row {
+            display: grid;
+            grid-template-columns: 50px 1fr 110px;
+            gap: 15px;
+            align-items: center;
+            padding: 14px 15px;
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            border-left: 4px solid #ddd;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .student-row:hover {
+            background: rgba(102, 126, 234, 0.05);
+            border-left-color: #667eea;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .student-row.present {
+            border-left-color: #4caf50;
+            background: rgba(76, 175, 80, 0.05);
+        }
+
+        .student-row.absent {
+            border-left-color: #f44336;
+            background: rgba(244, 67, 54, 0.05);
+        }
+
+        .student-checkbox {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .student-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .student-info .student-name {
+            font-weight: 700;
+            color: #333;
+        }
+
+        .student-info .student-id {
+            font-size: 0.8em;
+            color: #999;
+            margin-top: 3px;
+        }
+
+        .status-badge {
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .status-badge.present {
+            background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+            color: white;
+            box-shadow: 0 3px 10px rgba(76, 175, 80, 0.3);
+        }
+
+        .status-badge.absent {
+            background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+            color: white;
+            box-shadow: 0 3px 10px rgba(244, 67, 54, 0.3);
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        button {
+            padding: 14px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+            color: white;
+            box-shadow: 0 5px 20px rgba(244, 67, 54, 0.3);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(244, 67, 54, 0.5);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+            color: white;
+            box-shadow: 0 5px 20px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(76, 175, 80, 0.5);
+        }
+
+        .alert {
+            padding: 16px 18px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            border-left: 4px solid;
+        }
+
+        .alert-success {
+            background: rgba(76, 175, 80, 0.1);
+            color: #2e7d32;
+            border-left-color: #4caf50;
+        }
+
+        .alert-info {
+            background: rgba(33, 150, 243, 0.1);
+            color: #1565c0;
+            border-left-color: #2196f3;
+        }
+
+        .no-class-selected {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .no-class-selected h3 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            color: #666;
+            font-weight: 700;
+        }
+
+        .scrollbar {
+            scrollbar-color: #667eea #f1f1f1;
+            scrollbar-width: thin;
+        }
+
+        .scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .scrollbar::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 10px;
+        }
+
+        .scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #764ba2;
+        }
+
+        @media (max-width: 1024px) {
+            .content-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 2em;
+            }
+
+            .stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .student-row {
+                grid-template-columns: 40px 1fr 90px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Educational Attendance System</h1>
+            <p>Manage and Track Student Attendance Efficiently</p>
+        </header>
+
+        <div class="content-wrapper">
+            <!-- Class List Sidebar -->
+            <div class="class-list scrollbar">
+                <h2>Classes</h2>
+                <div id="classList"></div>
+            </div>
+
+            <!-- Attendance Panel -->
+            <div class="attendance-panel">
+                <div id="noClassSelected" class="no-class-selected">
+                    <h3>👈 Select a class to get started</h3>
+                    <p>Choose a class from the list to view and manage attendance</p>
+                </div>
+
+                <div id="attendanceContent" style="display: none;">
+                    <div class="panel-header">
+                        <div>
+                            <h2 id="classTitle"></h2>
+                            <small id="classInfo"></small>
+                        </div>
+                        <input type="date" class="date-input" id="attendanceDate">
+                    </div>
+
+                    <div class="stats">
+                        <div class="stat-box">
+                            <h3>Total Students</h3>
+                            <div class="number" id="totalStudents">0</div>
+                        </div>
+                        <div class="stat-box">
+                            <h3>Present</h3>
+                            <div class="number" id="presentCount">0</div>
+                        </div>
+                        <div class="stat-box">
+                            <h3>Absent</h3>
+                            <div class="number" id="absentCount">0</div>
+                        </div>
+                    </div>
+
+                    <div id="alertMessage"></div>
+
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="🔍 Search student by name or roll number...">
+                    </div>
+
+                    <div class="students-container scrollbar" id="studentsContainer"></div>
+
+                    <div class="action-buttons">
+                        <button class="btn-primary" onclick="markAllPresent()">Mark All Present</button>
+                        <button class="btn-secondary" onclick="markAllAbsent()">Mark All Absent</button>
+                        <button class="btn-success" onclick="saveAttendance()">💾 Save Attendance</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample data structure
+        let currentClass = null;
+        let students = {};
+        let attendance = {};
+
+        // Initialize classes
+        function initializeClasses() {
+            const classList = document.getElementById('classList');
+            classList.innerHTML = '';
+
+            for (let i = 1; i <= 10; i++) {
+                const classDiv = document.createElement('div');
+                classDiv.className = 'class-item';
+                classDiv.innerHTML = `
+                    <strong>Class ${i}</strong>
+                    <small>${generateClassSection(i)} - 50 Students</small>
+                `;
+                classDiv.onclick = () => selectClass(i, classDiv);
+                classList.appendChild(classDiv);
+
+                // Initialize students for this class
+                students[i] = generateStudents(i);
+                attendance[i] = {};
+            }
+        }
+
+        function generateClassSection(classNum) {
+            const sections = ['A', 'B', 'C', 'D', 'E'];
+            return 'Section ' + sections[classNum % sections.length];
+        }
+
+        function generateStudents(classNum) {
+            const studentList = [];
+            for (let i = 1; i <= 50; i++) {
+                studentList.push({
+                    id: `${classNum}${String(i).padStart(3, '0')}`,
+                    name: `Student ${i}`,
+                    rollNumber: i
+                });
+            }
+            return studentList;
+        }
+
+        function selectClass(classNum, element) {
+            // Remove active class from all items
+            document.querySelectorAll('.class-item').forEach(el => el.classList.remove('active'));
+            // Add active class to clicked item
+            element.classList.add('active');
+
+            currentClass = classNum;
+            displayAttendancePanel();
+        }
+
+        function displayAttendancePanel() {
+            document.getElementById('noClassSelected').style.display = 'none';
+            document.getElementById('attendanceContent').style.display = 'block';
+
+            document.getElementById('classTitle').textContent = `Class ${currentClass}`;
+            document.getElementById('classInfo').textContent = `${generateClassSection(currentClass)} | Total: 50 Students`;
+            document.getElementById('totalStudents').textContent = '50';
+
+            // Set today's date
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('attendanceDate').value = today;
+
+            // Initialize attendance for today if not exists
+            if (!attendance[currentClass][today]) {
+                attendance[currentClass][today] = {};
+            }
+
+            renderStudents();
+            updateStats();
+        }
+
+        function renderStudents(searchTerm = '') {
+            const container = document.getElementById('studentsContainer');
+            container.innerHTML = '';
+
+            const classStudents = students[currentClass];
+            const today = document.getElementById('attendanceDate').value;
+            const classAttendance = attendance[currentClass][today] || {};
+
+            let filteredStudents = classStudents;
+            if (searchTerm) {
+                filteredStudents = classStudents.filter(s =>
+                    s.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    s.id.includes(searchTerm) ||
+                    s.rollNumber.toString().includes(searchTerm)
+                );
+            }
+
+            filteredStudents.forEach(student => {
+                const isPresent = classAttendance[student.id];
+                const row = document.createElement('div');
+                row.className = `student-row ${isPresent === true ? 'present' : isPresent === false ? 'absent' : ''}`;
+                row.innerHTML = `
+                    <input type="checkbox" class="student-checkbox" data-student-id="${student.id}" 
+                           ${isPresent === true ? 'checked' : ''} 
+                           onchange="updateAttendance('${student.id}', this.checked)">
+                    <div class="student-info">
+                        <span class="student-name">${student.name}</span>
+                        <span class="student-id">Roll: ${student.rollNumber} | ID: ${student.id}</span>
+                    </div>
+                    <div class="status-badge ${isPresent === true ? 'present' : isPresent === false ? 'absent' : ''}">
+                        ${isPresent === true ? 'Present' : isPresent === false ? 'Absent' : 'Not Marked'}
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function updateAttendance(studentId, isPresent) {
+            const today = document.getElementById('attendanceDate').value;
+            if (!attendance[currentClass][today]) {
+                attendance[currentClass][today] = {};
+            }
+            attendance[currentClass][today][studentId] = isPresent;
+            updateStats();
+            renderStudents(document.getElementById('searchInput').value);
+        }
+
+        function updateStats() {
+            const today = document.getElementById('attendanceDate').value;
+            const classAttendance = attendance[currentClass][today] || {};
+
+            let presentCount = 0;
+            let absentCount = 0;
+
+            Object.values(classAttendance).forEach(status => {
+                if (status === true) presentCount++;
+                if (status === false) absentCount++;
+            });
+
+            document.getElementById('presentCount').textContent = presentCount;
+            document.getElementById('absentCount').textContent = 50 - presentCount - absentCount;
+        }
+
+        function markAllPresent() {
+            const today = document.getElementById('attendanceDate').value;
+            if (!attendance[currentClass][today]) {
+                attendance[currentClass][today] = {};
+            }
+
+            students[currentClass].forEach(student => {
+                attendance[currentClass][today][student.id] = true;
+            });
+
+            renderStudents();
+            updateStats();
+            showAlert('✓ All students marked as Present!', 'success');
+        }
+
+        function markAllAbsent() {
+            const today = document.getElementById('attendanceDate').value;
+            if (!attendance[currentClass][today]) {
+                attendance[currentClass][today] = {};
+            }
+
+            students[currentClass].forEach(student => {
+                attendance[currentClass][today][student.id] = false;
+            });
+
+            renderStudents();
+            updateStats();
+            showAlert('✓ All students marked as Absent!', 'success');
+        }
+
+        function saveAttendance() {
+            const today = document.getElementById('attendanceDate').value;
+            localStorage.setItem('classAttendance', JSON.stringify(attendance));
+            showAlert('💾 Attendance saved successfully!', 'success');
+        }
+
+        function showAlert(message, type) {
+            const alertDiv = document.getElementById('alertMessage');
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.textContent = message;
+            alertDiv.style.display = 'block';
+
+            setTimeout(() => {
+                alertDiv.style.display = 'none';
+            }, 3000);
+        }
+
+        // Search functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeClasses();
+
+            document.getElementById('searchInput').addEventListener('keyup', (e) => {
+                renderStudents(e.target.value);
+            });
+
+            document.getElementById('attendanceDate').addEventListener('change', () => {
+                if (currentClass) {
+                    displayAttendancePanel();
+                }
+            });
+
+            // Load saved attendance from localStorage
+            const saved = localStorage.getItem('classAttendance');
+            if (saved) {
+                attendance = JSON.parse(saved);
+            }
+        });
+    </script>
+</body>
+</html>
